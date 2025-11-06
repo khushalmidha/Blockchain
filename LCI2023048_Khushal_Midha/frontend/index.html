@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Lab - Storage Contract</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔗 Blockchain Lab</h1>
+            <p class="subtitle">Getter/Setter Smart Contract Interaction</p>
+        </header>
+
+        <div class="wallet-section">
+            <button id="connectWallet" class="btn btn-primary">Connect Wallet</button>
+            <div id="walletInfo" class="wallet-info hidden">
+                <p><strong>Connected:</strong> <span id="walletAddress"></span></p>
+                <p><strong>Network:</strong> <span id="networkName"></span></p>
+            </div>
+        </div>
+
+        <div class="contract-section">
+            <div class="card">
+                <h2>📊 Number Storage</h2>
+                <div class="form-group">
+                    <label>Current Number:</label>
+                    <div class="value-display" id="currentNumber">-</div>
+                </div>
+                <div class="form-group">
+                    <label for="numberInput">New Number:</label>
+                    <input type="number" id="numberInput" placeholder="Enter a number">
+                    <button id="setNumber" class="btn btn-secondary">Set Number</button>
+                </div>
+                <button id="getNumber" class="btn btn-tertiary">Refresh Number</button>
+            </div>
+
+            <div class="card">
+                <h2>💬 Message Storage</h2>
+                <div class="form-group">
+                    <label>Current Message:</label>
+                    <div class="value-display" id="currentMessage">-</div>
+                </div>
+                <div class="form-group">
+                    <label for="messageInput">New Message:</label>
+                    <input type="text" id="messageInput" placeholder="Enter a message">
+                    <button id="setMessage" class="btn btn-secondary">Set Message</button>
+                </div>
+                <button id="getMessage" class="btn btn-tertiary">Refresh Message</button>
+            </div>
+
+            <div class="card">
+                <h2>ℹ️ Contract Information</h2>
+                <div class="info-grid">
+                    <div>
+                        <label>Contract Address:</label>
+                        <div class="value-display small" id="contractAddress">Not deployed</div>
+                    </div>
+                    <div>
+                        <label>Owner Address:</label>
+                        <div class="value-display small" id="ownerAddress">-</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-section">
+            <div id="statusMessage" class="status hidden"></div>
+        </div>
+
+        <div class="events-section">
+            <h3>📜 Recent Events</h3>
+            <div id="eventsList" class="events-list">
+                <p class="no-events">No events yet</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.ethers.io/lib/ethers-5.7.2.umd.min.js"></script>
+    <script src="contractConfig.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
